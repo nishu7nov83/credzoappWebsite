@@ -31,8 +31,8 @@ const plans = [
     cta: 'Upgrade to Pro', btnClass: 'btn btn-white',
   },
   {
-    name: 'Elite', Icon: Crown, tagline: 'The complete package',
-    price: '₹500', period: '/quarter', isElite: true,
+    name: 'Elite', Icon: Crown, tagline: 'Free for 30 days, then ₹500/quarter',
+    price: '₹500', period: '/quarter', isElite: true, badge: 'Free 30 Days',
     accent: '#F9A825', accentBg: 'rgba(249,168,37,0.12)',
     features: [
       'Everything in Pro',
@@ -40,7 +40,7 @@ const plans = [
       'Spending forecasts',
       'Custom categories',
       '3 AI suggestions per period',
-      'Priority support · 7-day trial',
+      'Priority support · 30-day free trial',
     ],
     cta: 'Get Elite', btnClass: 'btn btn-gold',
   },
