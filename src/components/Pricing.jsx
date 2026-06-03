@@ -31,7 +31,7 @@ const plans = [
     cta: 'Upgrade to Pro', btnClass: 'btn btn-white',
   },
   {
-    name: 'Elite', Icon: Crown, tagline: 'Free for 30 days, then ₹500/quarter',
+    name: 'Elite', Icon: Crown, tagline: 'The complete package',
     price: '₹500', period: '/quarter', isElite: true, badge: 'Free 30 Days',
     accent: '#F9A825', accentBg: 'rgba(249,168,37,0.12)',
     features: [
