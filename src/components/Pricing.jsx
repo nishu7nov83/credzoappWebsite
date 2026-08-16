@@ -18,7 +18,7 @@ const plans = [
   },
   {
     name: 'Pro', Icon: Zap, tagline: 'For serious budgeters',
-    price: '₹250', period: '/quarter', isPro: true, badge: 'Popular',
+    price: '₹99', oldPrice: '₹250', period: '/quarter', isPro: true, badge: 'Popular',
     accent: '#fff', accentBg: 'rgba(255,255,255,0.2)',
     features: [
       'Everything in Starter',
@@ -32,7 +32,7 @@ const plans = [
   },
   {
     name: 'Elite', Icon: Crown, tagline: 'The complete package',
-    price: '₹500', period: '/quarter', isElite: true, badge: 'Free 30 Days',
+    price: '₹150', oldPrice: '₹500', period: '/quarter', isElite: true, badge: 'Free 30 Days',
     accent: '#F9A825', accentBg: 'rgba(249,168,37,0.12)',
     features: [
       'Everything in Pro',
@@ -80,6 +80,7 @@ export default function Pricing() {
                   </div>
                 </div>
                 <div className="price-amount-row">
+                  {plan.oldPrice && <span className="price-old">{plan.oldPrice}</span>}
                   <span className="price-val">{plan.price}</span>
                   <span className="price-per">{plan.period}</span>
                 </div>

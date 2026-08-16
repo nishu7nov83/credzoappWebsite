@@ -1,7 +1,7 @@
 /* ── Privacy Policy page-specific styles ── */
 .policy-hero {
   background: linear-gradient(135deg, var(--indigo) 0%, #1A1A2E 100%);
-  padding: 120px 0 72px;
+  padding: 52px 0 72px;
   text-align: center;
   color: #fff;
 }
