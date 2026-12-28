@@ -89,3 +89,14 @@ test('forex calculator maths', () => {
   assert.equal(calc({ amount: 100, rate: 85, markupPct: 0, gstPct: 18 }).total, 8500);
   assert.equal(calc({ amount: NaN, rate: 85, markupPct: 3.5, gstPct: 18 }), null);
 });
+
+test('forex page layout: nav aligns with content and fields share a baseline', () => {
+  const html = read('tools/forex-markup/index.html');
+  const mainW = html.match(/main\{max-width:(\d+)px;margin:0 auto;padding:\d+px (\d+)px \d+px\}/);
+  const navW = html.match(/\.nav-inner\{max-width:(\d+)px/);
+  assert.ok(mainW && navW, 'main and nav-inner widths must be declared');
+  // nav-inner is the main column minus main's side padding, so logo and content share a left edge
+  assert.equal(Number(navW[1]), Number(mainW[1]) - 2 * Number(mainW[2]));
+  assert.match(html, /\.field\{[^}]*justify-content:flex-end/);
+  assert.equal((html.match(/class="field"/g) || []).length, 4);
+});
