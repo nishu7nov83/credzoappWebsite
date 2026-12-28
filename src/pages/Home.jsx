@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import Pricing from '../components/Pricing';
+import ScreenshotGallery from '../components/ScreenshotGallery';
 import Contact from '../components/Contact';
 import { PRICES } from '../data/prices';
 import { FOREX_EXAMPLE, formatInr } from '../data/forexExample';
@@ -146,6 +147,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ScreenshotGallery />
 
       <section className="ha-section" id="cards">
         <div className="ha-wrap ha-split">
