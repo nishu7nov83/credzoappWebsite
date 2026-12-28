@@ -33,13 +33,28 @@ test('og-image.png is 1200x630', () => {
   assert.ok(buf.length < 1_000_000, 'keep under 1 MB');
 });
 
-test('structured data makes no iOS claim and lists current prices', () => {
+test('structured data makes no iOS claim', () => {
   const src = readFileSync('src/pages/Home.jsx', 'utf8');
   assert.doesNotMatch(src, /"operatingSystem":\s*"[^"]*iOS/);
-  const pricing = readFileSync('src/components/Pricing.jsx', 'utf8');
-  const prices = [...pricing.matchAll(/price: '₹(\d+)'/g)].map((m) => m[1]);
-  assert.ok(prices.length >= 2);
-  for (const p of prices) assert.match(src, new RegExp(`"price": "${p}"`));
+});
+
+test('prices live in one file and no component hardcodes them', () => {
+  assert.ok(existsSync('src/data/prices.js'), 'src/data/prices.js missing');
+  const prices = readFileSync('src/data/prices.js', 'utf8');
+  assert.match(prices, /export const PRICES/);
+  for (const f of ['src/components/Pricing.jsx', 'src/components/PromoBanner.jsx', 'src/components/Footer.jsx', 'src/pages/Home.jsx']) {
+    const s = readFileSync(f, 'utf8');
+    assert.doesNotMatch(s, /₹\s?\d/, `${f} hardcodes a rupee price`);
+    assert.doesNotMatch(s, /"price":\s*"[1-9]/, `${f} hardcodes a structured-data price`);
+    assert.match(s, /data\/prices/, `${f} should import the shared prices`);
+  }
+});
+
+test('footer plan links show the current price, not the list price', () => {
+  const footer = readFileSync('src/components/Footer.jsx', 'utf8');
+  assert.match(footer, /PRICES\.pro\.current/);
+  assert.match(footer, /PRICES\.elite\.current/);
+  assert.doesNotMatch(footer, /PRICES\.(pro|elite)\.list/);
 });
 
 test('every Play Store link carries a UTM referrer', () => {

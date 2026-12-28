@@ -1,5 +1,6 @@
 import useScrollAnimation from '../hooks/useScrollAnimation';
 import { Leaf, Zap, Crown } from 'lucide-react';
+import { PRICES, inr } from '../data/prices';
 
 const plans = [
   {
@@ -18,7 +19,7 @@ const plans = [
   },
   {
     name: 'Pro', Icon: Zap, tagline: 'For serious budgeters',
-    price: '₹99', oldPrice: '₹250', period: '/quarter', isPro: true, badge: 'Popular',
+    price: inr(PRICES.pro.current), oldPrice: inr(PRICES.pro.list), period: '/quarter', isPro: true, badge: 'Popular',
     accent: '#fff', accentBg: 'rgba(255,255,255,0.2)',
     features: [
       'Everything in Starter',
@@ -32,7 +33,7 @@ const plans = [
   },
   {
     name: 'Elite', Icon: Crown, tagline: 'The complete package',
-    price: '₹150', oldPrice: '₹500', period: '/quarter', isElite: true, badge: 'Free 30 Days',
+    price: inr(PRICES.elite.current), oldPrice: inr(PRICES.elite.list), period: '/quarter', isElite: true, badge: 'Free 30 Days',
     accent: '#F9A825', accentBg: 'rgba(249,168,37,0.12)',
     features: [
       'Everything in Pro',

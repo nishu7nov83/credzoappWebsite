@@ -1,5 +1,6 @@
 import { playUrl, trackPlayClick } from '../utils/playLink';
 import { Link } from 'react-router-dom';
+import { PRICES, inr } from '../data/prices';
 
 export default function Footer() {
   return (
@@ -41,8 +42,8 @@ export default function Footer() {
           <div className="footer-col">
             <p className="footer-col-label">Plans</p>
             <a href="/#pricing">Starter — Free</a>
-            <a href="/#pricing">Pro — ₹250/quarter</a>
-            <a href="/#pricing">Elite — ₹500/quarter</a>
+            <a href="/#pricing">Pro — {inr(PRICES.pro.current)}/quarter</a>
+            <a href="/#pricing">Elite — {inr(PRICES.elite.current)}/quarter</a>
           </div>
           <div className="footer-col">
             <p className="footer-col-label">Legal</p>
