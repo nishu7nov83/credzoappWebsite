@@ -1,12 +1,10 @@
-import useScrollAnimation from '../hooks/useScrollAnimation';
-import { Leaf, Zap, Crown } from 'lucide-react';
 import { PRICES, inr } from '../data/prices';
+import { playUrl, trackPlayClick } from '../utils/playLink';
 
 const plans = [
   {
-    name: 'Starter', Icon: Leaf, tagline: 'Get started for free',
+    name: 'Starter', tagline: 'Get started for free',
     price: 'Free', period: 'forever',
-    accent: '#34C759', accentBg: 'rgba(52,199,89,0.1)',
     features: [
       'Expense tracking & categories',
       'Credit card management',
@@ -15,12 +13,11 @@ const plans = [
       'Monthly budget limits',
       'Basic reports & notifications',
     ],
-    cta: 'Get Started Free', btnClass: 'btn btn-outline',
+    cta: 'Get Started Free',
   },
   {
-    name: 'Pro', Icon: Zap, tagline: 'For serious budgeters',
+    name: 'Pro', tagline: 'For serious budgeters',
     price: inr(PRICES.pro.current), oldPrice: inr(PRICES.pro.list), period: '/quarter', isPro: true, badge: 'Popular',
-    accent: '#fff', accentBg: 'rgba(255,255,255,0.2)',
     features: [
       'Everything in Starter',
       'Advanced analytics & trends',
@@ -29,12 +26,11 @@ const plans = [
       'Spending limit alerts',
       'Sync reminders',
     ],
-    cta: 'Upgrade to Pro', btnClass: 'btn btn-white',
+    cta: 'Upgrade to Pro',
   },
   {
-    name: 'Elite', Icon: Crown, tagline: 'The complete package',
+    name: 'Elite', tagline: 'The complete package',
     price: inr(PRICES.elite.current), oldPrice: inr(PRICES.elite.list), period: '/quarter', isElite: true, badge: 'Free 30 Days',
-    accent: '#F9A825', accentBg: 'rgba(249,168,37,0.12)',
     features: [
       'Everything in Pro',
       'AI Rebalance & Goal Planner',
@@ -43,59 +39,41 @@ const plans = [
       '3 AI suggestions per period',
       'Priority support · 30-day free trial',
     ],
-    cta: 'Get Elite', btnClass: 'btn btn-gold',
+    cta: 'Get Elite',
   },
 ];
 
 export default function Pricing() {
-  const ref = useScrollAnimation('.price-card');
-
   return (
-    <section className="pricing section" id="pricing" ref={ref}>
-      <div className="container">
-        <div className="section-header">
-          <span className="section-tag">Pricing</span>
-          <h2 className="section-title">Choose the plan that fits your goals</h2>
-          <p className="section-subtitle">Start free. Upgrade when you're ready to unlock deeper insights.</p>
-        </div>
-
-        <div className="price-grid">
+    <section className="ha-section" id="pricing">
+      <div className="ha-wrap">
+        <h2 className="ha-h2">Start free. Upgrade when it earns its place.</h2>
+        <div className="ha-plans">
           {plans.map((plan) => {
-            const cls = [
-              'price-card',
-              'animate-in',
-              plan.isPro && 'price-card--pro',
-              plan.isElite && 'price-card--elite',
-            ].filter(Boolean).join(' ');
-
+            const placement = `pricing_${plan.name.toLowerCase()}`;
             return (
-              <div key={plan.name} className={cls}>
-                {plan.badge && <span className="price-badge">{plan.badge}</span>}
-                <div className="price-top">
-                  <div className="price-icon" style={{ background: plan.accentBg, color: plan.accent }}>
-                    <plan.Icon size={20} strokeWidth={2.2} />
-                  </div>
-                  <div>
-                    <h3 className="price-name">{plan.name}</h3>
-                    <p className="price-tagline">{plan.tagline}</p>
-                  </div>
-                </div>
-                <div className="price-amount-row">
-                  {plan.oldPrice && <span className="price-old">{plan.oldPrice}</span>}
-                  <span className="price-val">{plan.price}</span>
-                  <span className="price-per">{plan.period}</span>
-                </div>
-                <ul className="price-features">
+              <div key={plan.name} className={`ha-plan${plan.isPro ? ' ha-plan-pro' : ''}${plan.isElite ? ' ha-plan-elite' : ''}`}>
+                {plan.badge && <span className="ha-plan-badge">{plan.badge}</span>}
+                <p className="ha-plan-name">{plan.name}</p>
+                <p className="ha-step-text">{plan.tagline}</p>
+                <p className="ha-plan-price">
+                  {plan.oldPrice && <span className="ha-plan-old">{plan.oldPrice}</span>}
+                  <span className="ha-plan-val">{plan.price}</span>
+                  <span className="ha-plan-per">{plan.period}</span>
+                </p>
+                <ul className="ha-plan-list">
                   {plan.features.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                <a href="#contact" className={`${plan.btnClass} price-cta`}>{plan.cta}</a>
+                <a className="ha-btn ha-btn-dark ha-plan-cta" href={playUrl(placement)} onClick={() => trackPlayClick(placement)} target="_blank" rel="noopener noreferrer">
+                  {plan.cta}
+                </a>
               </div>
             );
           })}
         </div>
-        <p className="pricing-note">Pricing in INR &middot; Quarterly billing &middot; Cancel anytime</p>
+        <p className="ha-small ha-plans-note">Pricing in INR &middot; Quarterly billing &middot; Cancel anytime</p>
       </div>
     </section>
   );
