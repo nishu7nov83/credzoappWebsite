@@ -6,6 +6,7 @@ import Categories from '../components/Categories';
 import Pricing from '../components/Pricing';
 import Trust from '../components/Trust';
 import Contact from '../components/Contact';
+import { PRICES } from '../data/prices';
 
 export default function Home() {
   return (
@@ -67,8 +68,8 @@ export default function Home() {
               "publisher": { "@id": "https://credzoapp.com/#organization" },
               "offers": [
                 { "@type": "Offer", "name": "Starter", "price": "0", "priceCurrency": "INR" },
-                { "@type": "Offer", "name": "Pro", "price": "99", "priceCurrency": "INR" },
-                { "@type": "Offer", "name": "Elite", "price": "150", "priceCurrency": "INR" }
+                { "@type": "Offer", "name": "Pro", "price": String(PRICES.pro.current), "priceCurrency": "INR" },
+                { "@type": "Offer", "name": "Elite", "price": String(PRICES.elite.current), "priceCurrency": "INR" }
               ]
             }
           ]
