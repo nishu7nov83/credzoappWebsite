@@ -11,24 +11,24 @@ export default function Home() {
   return (
     <>
       <Helmet>
-        <title>Credzo — Smart Expense Tracking &amp; Budget Management</title>
-        <meta name="description" content="Credzo helps you track daily expenses, manage credit cards, set budgets, and gain insights into your spending — all in one place." />
+        <title>Credzo — Credit Card Expense Tracker for India</title>
+        <meta name="description" content="Credzo auto-tracks your credit card spends from bank SMS, converts foreign-currency charges to rupees, and keeps bills and limits in check. Free on Android." />
         <meta name="robots" content="index, follow" />
         <meta name="keywords" content="expense tracker, credit card tracker, budget app, personal finance app, spending tracker, SMS auto-import, Android finance app, budget manager India" />
         <link rel="canonical" href="https://credzoapp.com/" />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://credzoapp.com/" />
-        <meta property="og:title" content="Credzo — Smart Expense Tracking" />
-        <meta property="og:description" content="Credzo helps you track daily expenses, manage credit cards, set budgets, and gain insights into your spending — all in one place." />
-        <meta property="og:image" content="https://credzoapp.com/CredzoLogo1.png" />
+        <meta property="og:title" content="Credzo — Credit Card Expense Tracker for India" />
+        <meta property="og:description" content="Credzo auto-tracks your credit card spends from bank SMS, converts foreign-currency charges to rupees, and keeps bills and limits in check. Free on Android." />
+        <meta property="og:image" content="https://credzoapp.com/og-image.png" />
         <meta property="og:site_name" content="Credzo" />
         <meta property="og:locale" content="en_US" />
 
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content="Credzo — Smart Expense Tracking" />
-        <meta name="twitter:description" content="Credzo helps you track daily expenses, manage credit cards, set budgets, and gain insights into your spending — all in one place." />
-        <meta name="twitter:image" content="https://credzoapp.com/CredzoLogo1.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Credzo — Credit Card Expense Tracker for India" />
+        <meta name="twitter:description" content="Credzo auto-tracks your credit card spends from bank SMS, converts foreign-currency charges to rupees, and keeps bills and limits in check. Free on Android." />
+        <meta name="twitter:image" content="https://credzoapp.com/og-image.png" />
 
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
@@ -56,14 +56,14 @@ export default function Home() {
             {
               "@type": "MobileApplication",
               "name": "Credzo",
-              "description": "Credzo helps you track daily expenses, manage credit cards, set budgets, and gain insights into your spending — all in one place.",
+              "description": "Credzo auto-tracks your credit card spends from bank SMS, converts foreign-currency charges to rupees, and keeps bills and limits in check. Free on Android.",
               "applicationCategory": "FinanceApplication",
-              "operatingSystem": "Android, iOS",
+              "operatingSystem": "Android",
               "publisher": { "@id": "https://credzoapp.com/#organization" },
               "offers": [
                 { "@type": "Offer", "name": "Starter", "price": "0", "priceCurrency": "INR" },
-                { "@type": "Offer", "name": "Pro", "price": "250", "priceCurrency": "INR" },
-                { "@type": "Offer", "name": "Elite", "price": "500", "priceCurrency": "INR" }
+                { "@type": "Offer", "name": "Pro", "price": "99", "priceCurrency": "INR" },
+                { "@type": "Offer", "name": "Elite", "price": "150", "priceCurrency": "INR" }
               ]
             }
           ]

@@ -1,3 +1,4 @@
+import { playUrl, trackPlayClick } from '../utils/playLink';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -49,7 +50,8 @@ export default function Navbar() {
           </li>
           <li>
             <a
-              href="https://play.google.com/store/apps/details?id=com.credzo.dailyexpense"
+              href={playUrl('nav_desktop')}
+          onClick={() => trackPlayClick('nav_desktop')}
               target="_blank"
               rel="noopener noreferrer"
               className="nav-play"
@@ -91,7 +93,8 @@ export default function Navbar() {
           <Link to={contactHref} className="mobile-link" onClick={closeMenu}>Contact Us</Link>
         )}
         <a
-          href="https://play.google.com/store/apps/details?id=com.credzo.dailyexpense"
+          href={playUrl('nav_mobile')}
+          onClick={() => trackPlayClick('nav_mobile')}
           target="_blank"
           rel="noopener noreferrer"
           className="mobile-link mobile-play"
