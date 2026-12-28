@@ -39,6 +39,11 @@ export default function Home() {
               "name": "Credzo",
               "url": "https://credzoapp.com/",
               "logo": "https://credzoapp.com/CredzoLogo1.png",
+              "sameAs": [
+                "https://linkedin.com/company/credzoapp/",
+                "https://www.instagram.com/credzoapp",
+                "https://x.com/credzoapp"
+              ],
               "contactPoint": {
                 "@type": "ContactPoint",
                 "email": "support@credzoapp.com",

@@ -100,3 +100,12 @@ test('forex page layout: nav aligns with content and fields share a baseline', (
   assert.match(html, /\.field\{[^}]*justify-content:flex-end/);
   assert.equal((html.match(/class="field"/g) || []).length, 4);
 });
+
+test('organization structured data lists the social profiles linked in the footer', () => {
+  const home = readFileSync('src/pages/Home.jsx', 'utf8');
+  const footer = readFileSync('src/components/Footer.jsx', 'utf8');
+  const socials = [...footer.matchAll(/href="(https:\/\/(?:linkedin\.com|www\.instagram\.com|x\.com)\/[^"?]*)/g)].map((m) => m[1]);
+  assert.equal(socials.length, 3);
+  assert.match(home, /"sameAs":\s*\[/);
+  for (const url of socials) assert.ok(home.includes(url), `sameAs missing ${url}`);
+});
