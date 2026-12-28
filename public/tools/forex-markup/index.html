@@ -27,7 +27,8 @@
     *,*::before,*::after{box-sizing:border-box;margin:0}
     body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f2f2f7;color:#1a1a2e;line-height:1.6}
     a{color:#007aff}
-    .nav{background:#fff;border-bottom:1px solid #e8ecf0;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+    .nav{background:#fff;border-bottom:1px solid #e8ecf0;padding:14px 20px}
+    .nav-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
     .nav a.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1a1a2e;text-decoration:none}
     .nav img{width:32px;height:32px;border-radius:8px}
     main{max-width:760px;margin:0 auto;padding:28px 20px 56px}
@@ -36,7 +37,9 @@
     p{margin-bottom:12px;color:#3a3f50}
     .lede{font-size:17px}
     .card{background:#fff;border:1px solid #e8ecf0;border-radius:16px;padding:20px;margin:22px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    @media (min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .field{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
     label{display:block;font-size:13px;font-weight:600;color:#5a6070;margin-bottom:4px}
     input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfd5de;border-radius:10px;background:#fff;color:#1a1a2e}
     input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #007aff55;outline-offset:2px}
@@ -56,17 +59,17 @@
   </style>
 </head>
 <body>
-  <nav class="nav"><a class="logo" href="/"><img src="/CredzoLogo1.png" alt="" />Credzo</a><a href="/">Home</a></nav>
+  <nav class="nav"><div class="nav-inner"><a class="logo" href="/"><img src="/CredzoLogo1.png" alt="" />Credzo</a><a href="/">Home</a></div></nav>
   <main>
     <h1>Forex Markup Calculator for Credit Cards</h1>
     <p class="lede">Find out what a foreign-currency charge really costs in rupees once your card's forex markup and the GST on it are added.</p>
 
     <div class="card" id="calc">
       <div class="grid">
-        <div><label for="amount">Amount spent (foreign currency)</label><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100" /></div>
-        <div><label for="rate">Exchange rate (₹ per 1 unit)</label><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="85" /></div>
-        <div><label for="markup">Forex markup (%)</label><input id="markup" type="number" inputmode="decimal" min="0" step="any" value="3.5" /></div>
-        <div><label for="gst">GST on the fee (%)</label><input id="gst" type="number" inputmode="decimal" min="0" step="any" value="18" /></div>
+        <div class="field"><label for="amount">Foreign amount</label><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100" /></div>
+        <div class="field"><label for="rate">Rate (₹ per unit)</label><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="85" /></div>
+        <div class="field"><label for="markup">Forex markup (%)</label><input id="markup" type="number" inputmode="decimal" min="0" step="any" value="3.5" /></div>
+        <div class="field"><label for="gst">GST on fee (%)</label><input id="gst" type="number" inputmode="decimal" min="0" step="any" value="18" /></div>
       </div>
       <div class="presets" role="group" aria-label="Markup presets">
         <button type="button" data-m="3.5">3.5% typical</button>
