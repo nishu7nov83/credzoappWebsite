@@ -9,8 +9,8 @@ const html = readFileSync('public/privacy-policy.html', 'utf8');
 test('privacy policy wording is unchanged by styling work', () => {
   const body = html.slice(html.indexOf('<div class="body">'), html.indexOf('<footer'));
   const hash = createHash('sha256').update(body).digest('hex');
-  // Update this hash only when the policy text is changed on purpose.
-  assert.equal(hash, '17f955f43284b8a9ed255d003e09233e18ba33bcacfb2eb2aed0b0de24755b11');
+  // Update this hash only when the policy text is changed on purpose (last deliberate change: 2026-12-28 third-party disclosures).
+  assert.equal(hash, '1303708eb9b7f305f5c60af6b9dfc47f552c93dce33f10a5ceb3c4a26309cae5');
 });
 
 test('privacy policy uses the site palette and fonts, not the old blue theme', () => {
@@ -28,4 +28,37 @@ test('privacy policy still states the SMS data flow and deletion', () => {
   assert.match(html, /READ_SMS/);
   assert.match(html, /permanently deleted/);
   assert.match(html, /transmitted over HTTPS/);
+});
+
+// Disclosures added 2026-12-28: the policy must name the third parties the app actually uses.
+const section = (id) => {
+  const i = html.indexOf(`id="${id}"`);
+  const j = html.indexOf('<div class="section"', i + 10);
+  return html.slice(i, j === -1 ? html.indexOf('<footer') : j);
+};
+
+test('policy is dated for the December 2026 update', () => {
+  assert.match(html, /Last updated: December 28, 2026/);
+});
+
+test('section 1 discloses crash reports, usage analytics, install source and provider sign-in', () => {
+  const s1 = section('s1');
+  assert.match(s1, /Sentry/);
+  assert.match(s1, /email address and name of the signed-in user/);
+  assert.match(s1, /Google Firebase Analytics/);
+  assert.match(s1, /install referrer/);
+  assert.match(s1, /Google or Apple sign-in/);
+  assert.match(s1, /Google Play/);
+});
+
+test('section 2 no longer calls usage analytics anonymised', () => {
+  const s2 = section('s2');
+  assert.match(s2, /pseudonymised/);
+  assert.doesNotMatch(s2, /aggregate, anonymised form/);
+});
+
+test('section 5 names the service providers the app uses', () => {
+  const s5 = section('s5');
+  for (const name of ['Google Firebase', 'Sentry', 'Google Play', 'Apple']) assert.ok(s5.includes(name), `section 5 should name ${name}`);
+  assert.match(s5, /do not use .* for advertising/);
 });
