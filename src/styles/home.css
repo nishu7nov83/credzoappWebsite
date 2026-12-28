@@ -174,3 +174,10 @@ body { background: var(--ha-paper); color: var(--ha-ink); font-family: var(--ha-
 .deletion-card .btn-primary:hover { background: #1B2D47; }
 .step-dot.active { background: var(--ha-ink); }
 .step-dot.done { background: var(--ha-teal); }
+
+/* Screenshot gallery: a sideways scroller that snaps to each phone */
+.ha-shots-lede { margin-top: 10px; max-width: 680px; }
+.ha-shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px max(24px, calc((100vw - 1120px) / 2 + 24px)) 60px; scroll-padding-inline: max(24px, calc((100vw - 1120px) / 2 + 24px)); -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.ha-shots:focus-visible { outline: 3px solid var(--ha-teal); outline-offset: -3px; border-radius: 12px; }
+.ha-shot { flex: 0 0 min(300px, 72vw); scroll-snap-align: start; }
+.ha-shot img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: 0 18px 50px rgba(14, 26, 43, 0.28); background: var(--ha-ink); }
