@@ -14,6 +14,8 @@
   <meta property="og:image" content="https://credzoapp.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
     {"@type":"WebApplication","name":"Forex Markup Calculator","url":"https://credzoapp.com/tools/forex-markup/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"Credzo","url":"https://credzoapp.com/"}},
     {"@type":"FAQPage","mainEntity":[
@@ -25,37 +27,37 @@
   ]}</script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0}
-    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f2f2f7;color:#1a1a2e;line-height:1.6}
-    a{color:#007aff}
-    .nav{background:#fff;border-bottom:1px solid #e8ecf0;padding:14px 20px}
+    body{font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#E9EEF2;color:#0E1A2B;line-height:1.6}
+    a{color:#0F7B8A}
+    .nav{background:#fff;border-bottom:1px solid #CBD5DD;padding:14px 20px}
     .nav-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
-    .nav a.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1a1a2e;text-decoration:none}
+    .nav a.logo{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:800;font-size:22px;color:#0E1A2B;text-decoration:none}
     .nav img{width:32px;height:32px;border-radius:8px}
     main{max-width:760px;margin:0 auto;padding:28px 20px 56px}
-    h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin-bottom:10px}
-    h2{font-size:22px;margin:36px 0 10px}
-    p{margin-bottom:12px;color:#3a3f50}
+    h1{font-family:'Bricolage Grotesque','IBM Plex Sans',Arial,sans-serif;font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.08;letter-spacing:-0.01em;margin-bottom:10px}
+    h2{font-family:'Bricolage Grotesque','IBM Plex Sans',Arial,sans-serif;font-weight:700;font-size:24px;line-height:1.15;margin:36px 0 10px}
+    p{margin-bottom:12px;color:#34414F}
     .lede{font-size:17px}
-    .card{background:#fff;border:1px solid #e8ecf0;border-radius:16px;padding:20px;margin:22px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+    .card{background:#fff;border:1px solid #CBD5DD;border-radius:16px;padding:20px;margin:22px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     @media (min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
     .field{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
-    label{display:block;font-size:13px;font-weight:600;color:#5a6070;margin-bottom:4px}
-    input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfd5de;border-radius:10px;background:#fff;color:#1a1a2e}
-    input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #007aff55;outline-offset:2px}
+    label{display:block;font-size:13px;font-weight:600;color:#52606F;margin-bottom:4px}
+    input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfd5de;border-radius:10px;background:#fff;color:#0E1A2B}
+    input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #0F7B8A66;outline-offset:2px}
     .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
     .presets button{font:inherit;font-size:13px;border:1px solid #cfd5de;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}
-    .result{margin-top:18px;border-top:1px solid #e8ecf0;padding-top:16px}
+    .result{margin-top:18px;border-top:1px solid #CBD5DD;padding-top:16px}
     .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-variant-numeric:tabular-nums}
-    .row.total{font-weight:800;font-size:20px;border-top:1px solid #e8ecf0;margin-top:6px;padding-top:10px}
-    .hint{font-size:13px;color:#5a6070}
-    .cta{background:linear-gradient(135deg,#0a3d91,#5856d6);color:#fff;border-radius:16px;padding:22px;margin:36px 0}
+    .row.total{font-weight:800;font-size:20px;border-top:1px solid #CBD5DD;margin-top:6px;padding-top:10px}
+    .hint{font-size:13px;color:#52606F}
+    .cta{background:#0E1A2B;color:#fff;border-radius:16px;padding:22px;margin:36px 0}
     .cta p{color:#fff;opacity:.92}
-    .cta a.btn{display:inline-block;background:#fff;color:#0a3d91;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 18px;margin-top:6px}
-    details{background:#fff;border:1px solid #e8ecf0;border-radius:12px;padding:12px 16px;margin-bottom:10px}
+    .cta a.btn{display:inline-block;background:#F6C945;color:#0E1A2B;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 18px;margin-top:6px}
+    details{background:#fff;border:1px solid #CBD5DD;border-radius:12px;padding:12px 16px;margin-bottom:10px}
     summary{font-weight:600;cursor:pointer}
     details p{margin:8px 0 0}
-    footer{text-align:center;color:#5a6070;font-size:13px;padding:0 20px 40px}
+    footer{text-align:center;color:#52606F;font-size:13px;padding:0 20px 40px}
   </style>
 </head>
 <body>
