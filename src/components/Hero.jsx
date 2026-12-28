@@ -1,3 +1,4 @@
+import { playUrl, trackPlayClick } from '../utils/playLink';
 export default function Hero() {
   return (
     <section className="hero" id="home">
@@ -8,7 +9,8 @@ export default function Hero() {
       </div>
       <div className="container hero-content">
         <a
-          href="https://play.google.com/store/apps/details?id=com.credzo.dailyexpense"
+          href={playUrl('hero_badge')}
+          onClick={() => trackPlayClick('hero_badge')}
           target="_blank"
           rel="noopener noreferrer"
           className="hero-badge hero-badge-link"
@@ -27,7 +29,8 @@ export default function Hero() {
         </p>
         <div className="hero-actions">
           <a
-            href="https://play.google.com/store/apps/details?id=com.credzo.dailyexpense"
+            href={playUrl('hero_button')}
+          onClick={() => trackPlayClick('hero_button')}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-playstore"

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Markup Calculator for Credit Cards (India) | Credzo</title>
+  <meta name="description" content="Work out the real rupee cost of a foreign-currency credit card charge, including the forex markup fee and 18% GST on it. Free, no sign-up." />
+  <link rel="canonical" href="https://credzoapp.com/tools/forex-markup/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://credzoapp.com/tools/forex-markup/" />
+  <meta property="og:title" content="Forex Markup Calculator for Credit Cards (India)" />
+  <meta property="og:description" content="Work out the real rupee cost of a foreign-currency credit card charge, including the forex markup fee and 18% GST on it." />
+  <meta property="og:image" content="https://credzoapp.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication","name":"Forex Markup Calculator","url":"https://credzoapp.com/tools/forex-markup/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"Credzo","url":"https://credzoapp.com/"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"What is a forex markup fee on a credit card?","acceptedAnswer":{"@type":"Answer","text":"It is a percentage your card issuer adds on top of the exchange rate whenever you spend in a foreign currency. Many Indian cards charge between 0% and 3.5%, and GST at 18% is charged on that fee. Check your card's fee schedule for the exact figure."}},
+      {"@type":"Question","name":"Why is my statement amount higher than the converted amount I expected?","acceptedAnswer":{"@type":"Answer","text":"Your bank converts at its own rate on the day it settles the charge, which can differ from the rate on the day you paid, and then adds the markup fee and GST."}},
+      {"@type":"Question","name":"Does paying in rupees at a foreign terminal avoid the markup?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Dynamic currency conversion lets the merchant's bank convert the amount, often at a poor rate, and your card issuer can still add its own fee. Paying in the local currency is normally cheaper."}},
+      {"@type":"Question","name":"How can I see the true rupee amount of a foreign charge?","acceptedAnswer":{"@type":"Answer","text":"Your statement shows the final rupee amount. Credzo reads your bank's SMS alert and uses the drop in your available credit limit to find the exact rupee amount billed, and marks an estimate when it cannot."}}
+    ]}
+  ]}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f2f2f7;color:#1a1a2e;line-height:1.6}
+    a{color:#007aff}
+    .nav{background:#fff;border-bottom:1px solid #e8ecf0;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+    .nav a.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1a1a2e;text-decoration:none}
+    .nav img{width:32px;height:32px;border-radius:8px}
+    main{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+    h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin-bottom:10px}
+    h2{font-size:22px;margin:36px 0 10px}
+    p{margin-bottom:12px;color:#3a3f50}
+    .lede{font-size:17px}
+    .card{background:#fff;border:1px solid #e8ecf0;border-radius:16px;padding:20px;margin:22px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+    label{display:block;font-size:13px;font-weight:600;color:#5a6070;margin-bottom:4px}
+    input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfd5de;border-radius:10px;background:#fff;color:#1a1a2e}
+    input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #007aff55;outline-offset:2px}
+    .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .presets button{font:inherit;font-size:13px;border:1px solid #cfd5de;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}
+    .result{margin-top:18px;border-top:1px solid #e8ecf0;padding-top:16px}
+    .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-variant-numeric:tabular-nums}
+    .row.total{font-weight:800;font-size:20px;border-top:1px solid #e8ecf0;margin-top:6px;padding-top:10px}
+    .hint{font-size:13px;color:#5a6070}
+    .cta{background:linear-gradient(135deg,#0a3d91,#5856d6);color:#fff;border-radius:16px;padding:22px;margin:36px 0}
+    .cta p{color:#fff;opacity:.92}
+    .cta a.btn{display:inline-block;background:#fff;color:#0a3d91;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 18px;margin-top:6px}
+    details{background:#fff;border:1px solid #e8ecf0;border-radius:12px;padding:12px 16px;margin-bottom:10px}
+    summary{font-weight:600;cursor:pointer}
+    details p{margin:8px 0 0}
+    footer{text-align:center;color:#5a6070;font-size:13px;padding:0 20px 40px}
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="logo" href="/"><img src="/CredzoLogo1.png" alt="" />Credzo</a><a href="/">Home</a></nav>
+  <main>
+    <h1>Forex Markup Calculator for Credit Cards</h1>
+    <p class="lede">Find out what a foreign-currency charge really costs in rupees once your card's forex markup and the GST on it are added.</p>
+
+    <div class="card" id="calc">
+      <div class="grid">
+        <div><label for="amount">Amount spent (foreign currency)</label><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100" /></div>
+        <div><label for="rate">Exchange rate (₹ per 1 unit)</label><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="85" /></div>
+        <div><label for="markup">Forex markup (%)</label><input id="markup" type="number" inputmode="decimal" min="0" step="any" value="3.5" /></div>
+        <div><label for="gst">GST on the fee (%)</label><input id="gst" type="number" inputmode="decimal" min="0" step="any" value="18" /></div>
+      </div>
+      <div class="presets" role="group" aria-label="Markup presets">
+        <button type="button" data-m="3.5">3.5% typical</button>
+        <button type="button" data-m="2">2%</button>
+        <button type="button" data-m="1">1%</button>
+        <button type="button" data-m="0">0% (zero-markup card)</button>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="row"><span>Converted at your rate</span><span id="r-base">–</span></div>
+        <div class="row"><span>Forex markup fee</span><span id="r-fee">–</span></div>
+        <div class="row"><span>GST on the fee</span><span id="r-gst">–</span></div>
+        <div class="row total"><span>Total billed to your card</span><span id="r-total">–</span></div>
+        <div class="row hint"><span>Extra cost over the converted amount</span><span id="r-eff">–</span></div>
+      </div>
+      <p class="hint" style="margin-top:14px">The values above are an example, not today's rate. Enter the rate your bank used and your card's markup from its fee schedule. Your statement is the final word: banks convert on the day they settle the charge, not the day you paid.</p>
+    </div>
+
+    <h2>How the cost is worked out</h2>
+    <p>The bank converts your foreign amount to rupees, adds its markup percentage as a fee, and then charges GST (18%) on that fee, not on the whole amount. With a 3.5% markup the extra cost works out to about 4.13% (3.5% plus 18% of 3.5%).</p>
+    <p>Markups differ by card and by bank, and can change. Look for "foreign currency transaction fee" in your card's most important terms or fee schedule.</p>
+
+    <h2>Ways to pay less</h2>
+    <p>Choose the local currency at the terminal instead of rupees, since dynamic currency conversion usually adds a second, worse conversion. Use a card with a low or zero markup for travel and overseas online shopping. Compare the amount on your statement with your own calculation to catch surprises early.</p>
+
+    <div class="cta">
+      <p><strong>Tired of working this out by hand?</strong></p>
+      <p>Credzo reads your bank's SMS alerts, converts foreign charges to rupees automatically, and shows an estimate only when it cannot be exact. Free on Android.</p>
+      <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.credzo.dailyexpense&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dtool_forex_markup">Get Credzo on Google Play</a>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is a forex markup fee on a credit card?</summary><p>It is a percentage your card issuer adds on top of the exchange rate whenever you spend in a foreign currency. Many Indian cards charge between 0% and 3.5%, and GST at 18% is charged on that fee. Check your card's fee schedule for the exact figure.</p></details>
+    <details><summary>Why is my statement amount higher than the converted amount I expected?</summary><p>Your bank converts at its own rate on the day it settles the charge, which can differ from the rate on the day you paid, and then adds the markup fee and GST.</p></details>
+    <details><summary>Does paying in rupees at a foreign terminal avoid the markup?</summary><p>Usually not. Dynamic currency conversion lets the merchant's bank convert the amount, often at a poor rate, and your card issuer can still add its own fee. Paying in the local currency is normally cheaper.</p></details>
+    <details><summary>How can I see the true rupee amount of a foreign charge?</summary><p>Your statement shows the final rupee amount. Credzo reads your bank's SMS alert and uses the drop in your available credit limit to find the exact rupee amount billed, and marks an estimate when it cannot.</p></details>
+  </main>
+  <footer>© Credzo · <a href="/privacy-policy">Privacy policy</a> · Figures are for illustration; always check your card's terms.</footer>
+
+  <script>
+  /*calc*/
+  function round2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function calcMarkup(o){
+    var a = Number(o.amount), r = Number(o.rate), m = Number(o.markupPct), g = Number(o.gstPct);
+    if (!isFinite(a) || !isFinite(r) || !isFinite(m) || !isFinite(g) || a < 0 || r < 0 || m < 0 || g < 0) return null;
+    var base = round2(a * r);
+    var fee = round2(base * m / 100);
+    var gst = round2(fee * g / 100);
+    var total = round2(base + fee + gst);
+    var effectivePct = base > 0 ? round2((fee + gst) / base * 100) : 0;
+    return { base: base, fee: fee, gst: gst, total: total, effectivePct: effectivePct };
+  }
+  /*endcalc*/
+  (function(){
+    var $ = function(id){ return document.getElementById(id); };
+    var fmt = function(n){ return '₹' + n.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+    function update(){
+      var r = calcMarkup({ amount: $('amount').value, rate: $('rate').value, markupPct: $('markup').value, gstPct: $('gst').value });
+      var ids = ['r-base','r-fee','r-gst','r-total','r-eff'];
+      if (!r) { ids.forEach(function(i){ $(i).textContent = '–'; }); return; }
+      $('r-base').textContent = fmt(r.base);
+      $('r-fee').textContent = fmt(r.fee);
+      $('r-gst').textContent = fmt(r.gst);
+      $('r-total').textContent = fmt(r.total);
+      $('r-eff').textContent = r.effectivePct + '%';
+    }
+    ['amount','rate','markup','gst'].forEach(function(i){ $(i).addEventListener('input', update); });
+    document.querySelectorAll('.presets button').forEach(function(b){
+      b.addEventListener('click', function(){ $('markup').value = b.getAttribute('data-m'); update(); });
+    });
+    $('play').addEventListener('click', function(){ if (window.gtag) gtag('event','play_store_click',{placement:'tool_forex_markup'}); });
+    update();
+  })();
+  </script>
+</body>
+</html>

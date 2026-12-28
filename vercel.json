@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/tools/forex-markup", "destination": "/tools/forex-markup/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

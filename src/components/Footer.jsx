@@ -1,3 +1,4 @@
+import { playUrl, trackPlayClick } from '../utils/playLink';
 import { Link } from 'react-router-dom';
 
 export default function Footer() {
@@ -11,7 +12,8 @@ export default function Footer() {
           </Link>
           <p className="footer-tagline">Track your spending, every day.</p>
           <a
-            href="https://play.google.com/store/apps/details?id=com.credzo.dailyexpense"
+            href={playUrl('footer')}
+          onClick={() => trackPlayClick('footer')}
             target="_blank"
             rel="noopener noreferrer"
             className="footer-play-badge"
