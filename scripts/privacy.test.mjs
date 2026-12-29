@@ -9,8 +9,8 @@ const html = readFileSync('public/privacy-policy.html', 'utf8');
 test('privacy policy wording is unchanged by styling work', () => {
   const body = html.slice(html.indexOf('<div class="body">'), html.indexOf('<footer'));
   const hash = createHash('sha256').update(body).digest('hex');
-  // Update this hash only when the policy text is changed on purpose (last deliberate change: 2026-12-28 third-party disclosures).
-  assert.equal(hash, '1303708eb9b7f305f5c60af6b9dfc47f552c93dce33f10a5ceb3c4a26309cae5');
+  // Update this hash only when the policy text is changed on purpose (last deliberate change: 2026-12-29 feedback-email disclosure).
+  assert.equal(hash, '9b54f70e32ae94800f112c9769a6fd601190f5f07a26f4a8083afb3c46f85a6e');
 });
 
 test('privacy policy uses the site palette and fonts, not the old blue theme', () => {
@@ -37,8 +37,8 @@ const section = (id) => {
   return html.slice(i, j === -1 ? html.indexOf('<footer') : j);
 };
 
-test('policy is dated for the December 2026 update', () => {
-  assert.match(html, /Last updated: December 28, 2026/);
+test('policy is dated for the 29 December 2026 update', () => {
+  assert.match(html, /Last updated: December 29, 2026/);
 });
 
 test('section 1 discloses crash reports, usage analytics, install source and provider sign-in', () => {
